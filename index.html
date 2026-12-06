@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sreerasthu Photography</title>
+<meta name="description" content="Traditional and candid wedding, pre-wedding, portrait and family photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6b1e23;
+    --maroon-deep: #4a1216;
+    --gold: #c9a24a;
+    --gold-soft: #e8d3a0;
+    --cream: #fbf6ec;
+    --ink: #2b1d1a;
+    --muted: #7a6a61;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  h1, h2, h3, .brand, nav a { font-family: "Cinzel", Georgia, serif; font-weight: 400; letter-spacing: .08em; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Entry transitions */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.visible { opacity: 1; transform: none; }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+  /* Header */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 6vw;
+    background: rgba(251,246,236,.0);
+    transition: background .5s var(--ease), box-shadow .5s var(--ease), padding .5s var(--ease);
+    animation: fadeDown 1s var(--ease) both;
+  }
+  header.scrolled { background: rgba(251,246,236,.96); box-shadow: 0 1px 0 var(--gold-soft); padding: .7rem 6vw; }
+  .brand { color: var(--maroon); font-size: 1.1rem; }
+  nav a {
+    margin-left: 1.8rem; font-size: .85rem; color: var(--ink);
+    position: relative; padding-bottom: 3px;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0;
+    background: var(--gold); transition: width .4s var(--ease);
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; display: grid; place-items: center; text-align: center;
+    padding: 8rem 1.5rem 4rem; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(201,162,74,.22), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(107,30,35,.25), transparent 50%),
+      linear-gradient(120deg, var(--maroon-deep), var(--maroon), var(--maroon-deep));
+    background-size: 100% 100%, 100% 100%, 200% 200%;
+    animation: shimmer 18s ease-in-out infinite;
+    color: var(--cream);
+  }
+  .hero .eyebrow { font-family: "Cinzel", serif; font-size: .8rem; letter-spacing: .35em; color: var(--gold-soft); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 1rem 0; color: var(--cream); }
+  .hero p { font-style: italic; font-size: 1.35rem; color: var(--gold-soft); max-width: 36rem; margin: 0 auto 2rem; }
+  .btn {
+    display: inline-block; padding: .8rem 2.2rem; border: 1px solid var(--gold);
+    font-family: "Cinzel", serif; font-size: .8rem; letter-spacing: .2em;
+    color: var(--cream); background: transparent; position: relative; overflow: hidden;
+    transition: color .5s var(--ease);
+  }
+  .btn::before {
+    content: ""; position: absolute; inset: 0; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); z-index: -1;
+  }
+  .btn { z-index: 0; }
+  .btn:hover { color: var(--maroon-deep); }
+  .btn:hover::before { transform: scaleX(1); }
+  .ornament { width: 140px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1.5rem auto; }
+
+  /* Sections */
+  section { padding: 6rem 6vw; }
+  .section-head { text-align: center; margin-bottom: 3.5rem; }
+  .section-head .eyebrow { font-family: "Cinzel", serif; font-size: .75rem; letter-spacing: .3em; color: var(--gold); }
+  .section-head h2 { color: var(--maroon); font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: .5rem; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+  .card {
+    background: #fffdf8; border: 1px solid var(--gold-soft); padding: 2.2rem 1.8rem; text-align: center;
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -20px rgba(74,18,22,.35); border-color: var(--gold); }
+  .card .icon { font-size: 1.8rem; color: var(--gold); }
+  .card h3 { color: var(--maroon); font-size: 1.1rem; margin: .8rem 0 .5rem; }
+  .card p { color: var(--muted); font-size: 1.02rem; }
+
+  /* Gallery placeholders: swap each <div class="frame"> for an <img> of your work */
+  .gallery-wrap { background: #f3ead6; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; max-width: 1200px; margin: 0 auto; }
+  .frame {
+    aspect-ratio: 4 / 5; overflow: hidden; position: relative;
+    background: linear-gradient(135deg, #e9d7b0, #b98a4e 60%, #6b1e23);
+    display: grid; place-items: end start; padding: 1rem; color: var(--cream); font-size: .95rem; font-style: italic;
+    transition: transform .8s var(--ease);
+  }
+  .frame::after {
+    content: ""; position: absolute; inset: 0; background: rgba(43,29,26,0); transition: background .8s var(--ease);
+  }
+  .frame span { position: relative; z-index: 1; }
+  .frame:hover { transform: scale(1.02); }
+  .frame:hover::after { background: rgba(43,29,26,.18); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .frame:hover img { transform: scale(1.06); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .about .frame { aspect-ratio: 3 / 4; }
+  .about h2 { color: var(--maroon); font-size: 2.2rem; margin-bottom: 1rem; }
+  .about p { margin-bottom: 1rem; color: var(--ink); }
+  @media (max-width: 800px) { .about { grid-template-columns: 1fr; } nav a { margin-left: 1rem; } }
+
+  /* Contact */
+  .contact { background: var(--maroon-deep); color: var(--cream); text-align: center; }
+  .contact .section-head h2 { color: var(--cream); }
+  .contact .section-head .eyebrow { color: var(--gold-soft); }
+  .contact-list { display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .contact-list div { min-width: 180px; }
+  .contact-list strong { display: block; font-family: "Cinzel", serif; font-size: .75rem; letter-spacing: .25em; color: var(--gold); margin-bottom: .4rem; }
+  .contact-list span { font-size: 1.1rem; }
+  footer { padding: 2rem; text-align: center; font-size: .9rem; color: var(--gold-soft); background: var(--maroon-deep); border-top: 1px solid rgba(201,162,74,.3); }
+
+  /* Scroll-reveal fallback for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+  @media (max-width: 640px) { nav { display: none; } header { padding: 1rem 5vw; } }
+</style>
+</head>
+<body>
+
+<header id="top-bar">
+  <a class="brand" href="#home">Sreerasthu Photography</a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div>
+      <p class="eyebrow">TRADITION · ELEGANCE · EMOTION</p>
+      <h1>Sreerasthu Photography</h1>
+      <div class="ornament"></div>
+      <p>Timeless traditional and candid frames that preserve every blessing, glance and celebration.</p>
+      <a class="btn" href="#contact">BOOK A SESSION</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="section-head reveal">
+      <p class="eyebrow">WHAT WE CAPTURE</p>
+      <h2>Our Services</h2>
+    </div>
+    <div class="services">
+      <div class="card reveal"><div class="icon">❖</div><h3>Wedding Photography</h3><p>Candid and traditional coverage of the ceremony, rituals and celebrations.</p></div>
+      <div class="card reveal"><div class="icon">❖</div><h3>Pre &amp; Post Wedding</h3><p>Relaxed couple shoots in beautiful locations, before and after the big day.</p></div>
+      <div class="card reveal"><div class="icon">❖</div><h3>Portraits</h3><p>Individual and couple portraits with natural light and graceful posing.</p></div>
+      <div class="card reveal"><div class="icon">❖</div><h3>Family &amp; Children</h3><p>Warm, joyful sessions for families, newborns and little ones.</p></div>
+      <div class="card reveal"><div class="icon">❖</div><h3>Events</h3><p>Functions and celebrations documented with a candid, storytelling eye.</p></div>
+    </div>
+  </section>
+
+  <section class="gallery-wrap" id="gallery">
+    <div class="section-head reveal">
+      <p class="eyebrow">SELECTED WORK</p>
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery">
+      <!-- Replace each <div class="frame"> content with: <img src="your-photo.jpg" alt="..."> -->
+      <div class="frame reveal"><span>Traditional ceremony</span></div>
+      <div class="frame reveal"><span>Candid moments</span></div>
+      <div class="frame reveal"><span>Pre-wedding portrait</span></div>
+      <div class="frame reveal"><span>Family session</span></div>
+      <div class="frame reveal"><span>Bridal details</span></div>
+      <div class="frame reveal"><span>Little smiles</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <div class="frame reveal"><span>Your portrait</span></div>
+      <div class="reveal">
+        <p class="eyebrow" style="font-family:Cinzel,serif;font-size:.75rem;letter-spacing:.3em;color:var(--gold)">ABOUT THE STUDIO</p>
+        <h2>Stories told with care</h2>
+        <p>We believe the most beautiful photographs are the honest ones. Our approach blends classic traditional framing with an unobtrusive candid eye, so every family member, ritual and laughing moment is captured as it truly happened.</p>
+        <p>Add a few lines here about your experience, your team and what makes your studio unique.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-head reveal">
+      <p class="eyebrow">LET'S CREATE TOGETHER</p>
+      <h2>Contact Us</h2>
+    </div>
+    <div class="contact-list reveal">
+      <div><strong>PHONE</strong><span>+91 XXXXX XXXXX</span></div>
+      <div><strong>EMAIL</strong><span>you@example.com</span></div>
+      <div><strong>INSTAGRAM</strong><span>@srirasthu_photography</span></div>
+      <div><strong>LOCATION</strong><span>Your city, Andhra Pradesh</span></div>
+    </div>
+    <a class="btn reveal" href="mailto:you@example.com">ENQUIRE NOW</a>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Sreerasthu Photography. All rights reserved.</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header shrink on scroll
+  const bar = document.getElementById('top-bar');
+  window.addEventListener('scroll', () => bar.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Reveal elements as they enter the viewport
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
